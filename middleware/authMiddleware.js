@@ -1,6 +1,10 @@
 import jwt from "jsonwebtoken";
 
-const SECRET_KEY = "mySecretKey123";
+const SECRET_KEY = process.env.JWT_SECRET;
+
+if (!SECRET_KEY) {
+    throw new Error("JWT_SECRET environment variable is required");
+}
 
 const authMiddleware = (req, res, next) => {
     try {
