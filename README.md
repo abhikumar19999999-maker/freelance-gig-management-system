@@ -1,262 +1,159 @@
 # Freelance Gig Management System
 
-A Full Stack Web Development Project built using **HTML, CSS, JavaScript, Node.js, Express.js, JWT Authentication, and JSON File Storage**. This application enables freelancers to securely manage their gigs by creating, viewing, updating, and deleting projects through a modern web interface.
+A full-stack web application for managing freelance projects. Users can register, log in securely, create gigs, view gigs, update their own gigs, delete their own gigs, and track project status.
 
----
+## Features
 
-# Project Description
+- User registration and login
+- JWT authentication
+- Password hashing with bcrypt
+- Protected gig creation, update, and delete routes
+- Users can modify/delete only their own gigs
+- Create, read, update, and delete gigs
+- Project status tracking
+- Input validation
+- Logger middleware
+- Global error handling
+- Responsive HTML/CSS/JavaScript frontend
+- REST API
+- JSON file storage
 
-The **Freelance Gig Management System** is a web application that helps freelancers organize and manage their client projects efficiently. Users can register, log in securely, and perform CRUD (Create, Read, Update, Delete) operations on freelance gigs.
+## Technology Stack
 
-The project follows the **MVC (Model-View-Controller)** architecture and demonstrates concepts such as authentication, middleware, validation, REST APIs, asynchronous JavaScript, and responsive frontend development.
-
----
-
-# Features
-
-## Authentication
-- User Registration
-- User Login
-- JWT Authentication
-- Password Hashing using bcrypt
-- Protected Routes
-
-## Gig Management
-- Create New Gig
-- View All Gigs
-- View Single Gig
-- Update Existing Gig
-- Delete Gig
-- Track Project Status
-
-## Validation
-- User Input Validation
-- Gig Validation
-- Error Messages
-
-## Middleware
-- Logger Middleware
-- Authentication Middleware
-- Global Error Handling Middleware
-
-## Frontend
-- Responsive UI
-- ES6 Modules
-- Fetch API
-- Async/Await
-- Dynamic DOM Manipulation
-
----
-
-# Technology Stack
-
-## Frontend
-
+### Frontend
 - HTML5
 - CSS3
-- JavaScript (ES6+)
+- JavaScript ES6+
+- Fetch API
+- Async/Await
 
-## Backend
-
+### Backend
 - Node.js
 - Express.js
+- CORS
+- dotenv
 
-## Authentication
-
-- JWT (JSON Web Token)
+### Authentication
+- JSON Web Token (JWT)
 - bcrypt
 
-## Database
+### Storage
+- JSON files (`data/users.json`, `data/gigs.json`)
 
-- JSON File Storage
+## Project Structure
 
-## Development Tools
-
-- VS Code
-- Git
-- GitHub
-- Thunder Client
-- Postman
-
----
-
-# Installation Steps
-
-## 1. Clone the Repository
-
-```bash
-git clone https://github.com/your-username/freelance-gig-management-system.git
+```text
+freelance-gig-management-system/
+├── controllers/
+├── models/
+├── routes/
+├── middleware/
+├── validators/
+├── data/
+├── public/
+│   ├── css/
+│   ├── js/
+│   ├── index.html
+│   ├── login.html
+│   ├── register.html
+│   └── addGig.html
+├── .env.example
+├── .gitignore
+├── package.json
+├── server.js
+└── README.md
 ```
 
-## 2. Move into the Project Folder
+## Installation
+
+### 1. Clone the repository
 
 ```bash
+git clone https://github.com/abhikumar19999999-maker/freelance-gig-management-system.git
 cd freelance-gig-management-system
 ```
 
-## 3. Install Dependencies
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-## 4. Start the Server
+### 3. Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+PORT=5000
+JWT_SECRET=replace_this_with_a_long_random_secret
+```
+
+Never commit the real `.env` file to GitHub.
+
+### 4. Start the server
 
 ```bash
 npm start
 ```
 
-or
+Open:
 
-```bash
-node server.js
-```
-
-## 5. Open the Application
-
-```
+```text
 http://localhost:5000
 ```
 
----
+## API Endpoints
 
-# API Endpoints
+### Authentication
 
-## Authentication APIs
+| Method | Endpoint | Auth |
+|---|---|---|
+| POST | `/api/auth/register` | No |
+| POST | `/api/auth/login` | No |
 
-### Register User
+### Gigs
 
-```
-POST /api/auth/register
-```
+| Method | Endpoint | Auth |
+|---|---|---|
+| GET | `/api/gigs` | No |
+| GET | `/api/gigs/:id` | No |
+| POST | `/api/gigs` | JWT |
+| PUT | `/api/gigs/:id` | JWT + Owner |
+| DELETE | `/api/gigs/:id` | JWT + Owner |
 
-### Login User
+For protected routes, send:
 
-```
-POST /api/auth/login
-```
-
----
-
-## Gig APIs
-
-### Get All Gigs
-
-```
-GET /api/gigs
+```text
+Authorization: Bearer <JWT_TOKEN>
 ```
 
-### Get Single Gig
+## Example Gig
 
-```
-GET /api/gigs/:id
-```
-
-### Create Gig
-
-```
-POST /api/gigs
-```
-
-### Update Gig
-
-```
-PUT /api/gigs/:id
+```json
+{
+  "title": "Website Development",
+  "clientName": "ABC Company",
+  "budget": 25000,
+  "status": "In Progress"
+}
 ```
 
-### Delete Gig
+Allowed statuses:
 
-```
-DELETE /api/gigs/:id
-```
+- Pending
+- In Progress
+- Completed
 
----
+## GitHub Repository
 
-# Folder Structure
+https://github.com/abhikumar19999999-maker/freelance-gig-management-system
 
-```
-freelance-gig-management-system/
-
-├── controllers/
-│   ├── authController.js
-│   └── gigController.js
-│
-├── models/
-│   ├── User.js
-│   └── Gig.js
-│
-├── routes/
-│   ├── authRoutes.js
-│   └── gigRoutes.js
-│
-├── middleware/
-│   ├── authMiddleware.js
-│   ├── loggerMiddleware.js
-│   └── errorMiddleware.js
-│
-├── validators/
-│   ├── authValidator.js
-│   └── gigValidator.js
-│
-├── data/
-│   ├── users.json
-│   └── gigs.json
-│
-├── public/
-│   ├── css/
-│   │   └── style.css
-│   │
-│   ├── js/
-│   │   ├── api.js
-│   │   ├── auth.js
-│   │   ├── gig.js
-│   │   └── main.js
-│   │
-│   ├── index.html
-│   ├── login.html
-│   ├── register.html
-│   └── addGig.html
-│
-├── server.js
-├── package.json
-└── README.md
-```
-
----
-
-# GitHub Repository Link
-
-Replace the following link with your own GitHub repository after uploading the project.
-
-```
-https://github.com/your-username/freelance-gig-management-system
-```
-
----
-
-# Future Enhancements
-
-- Dashboard Analytics
-- Search Gigs
-- Filter by Status
-- Sort by Budget
-- User Profile
-- Dark Mode
-- Email Notifications
-- Responsive Admin Dashboard
-- Charts using Chart.js
-- Pagination
-
----
-
-# Author
+## Author
 
 **Abhi Kumar**
 
 Full Stack Web Development Project
 
----
+## License
 
-# License
-
-This project is developed for educational purposes as part of the **Full Stack Web Development Training Program**.
+Educational project developed as part of a Full Stack Web Development training program.
