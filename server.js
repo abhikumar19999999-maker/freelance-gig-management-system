@@ -1,3 +1,4 @@
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import path from "path";
@@ -10,51 +11,26 @@ import loggerMiddleware from "./middleware/loggerMiddleware.js";
 import errorMiddleware from "./middleware/errorMiddleware.js";
 
 const app = express();
-
 const PORT = process.env.PORT || 5000;
 
-// ES Module __dirname
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// ===============================
-// MIDDLEWARE
-// ===============================
-
 app.use(
     cors({
-        origin: [
-            "http://localhost:5000",
-            "http://localhost:3000",
-            "http://127.0.0.1:5500",
-            "https://freelance-gig-management-system.vercel.app"
-        ],
+        origin: true,
         methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
         credentials: true
     })
 );
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-
+app.use(express.json({ limit: "100kb" }));
+app.use(express.urlencoded({ extended: true, limit: "100kb" }));
 app.use(loggerMiddleware);
-
-// ===============================
-// STATIC FILES
-// ===============================
-
 app.use(express.static(path.join(__dirname, "public")));
-
-// ===============================
-// API ROUTES
-// ===============================
 
 app.use("/api/auth", authRoutes);
 app.use("/api/gigs", gigRoutes);
-
-// ===============================
-// TEST API
-// ===============================
 
 app.get("/api", (req, res) => {
     res.json({
@@ -63,17 +39,9 @@ app.get("/api", (req, res) => {
     });
 });
 
-// ===============================
-// HOME
-// ===============================
-
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "index.html"));
 });
-
-// ===============================
-// 404
-// ===============================
 
 app.use((req, res) => {
     res.status(404).json({
@@ -83,15 +51,7 @@ app.use((req, res) => {
     });
 });
 
-// ===============================
-// ERROR HANDLER
-// ===============================
-
 app.use(errorMiddleware);
-
-// ===============================
-// START SERVER
-// ===============================
 
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on port ${PORT}`);
