@@ -1,51 +1,37 @@
 import Gig from "../models/Gig.js";
 
-// Get All Gigs
+const canManageGig = (gig, userId) => gig && gig.createdBy === userId;
+
 export const getAllGigs = (req, res, next) => {
     try {
         const gigs = Gig.getAllGigs();
-
-        res.status(200).json({
-            success: true,
-            count: gigs.length,
-            gigs
-        });
+        res.status(200).json({ success: true, count: gigs.length, gigs });
     } catch (error) {
         next(error);
     }
 };
 
-// Get Single Gig
 export const getGigById = (req, res, next) => {
     try {
-        const { id } = req.params;
-
-        const gig = Gig.findById(id);
+        const gig = Gig.findById(req.params.id);
 
         if (!gig) {
-            return res.status(404).json({
-                success: false,
-                message: "Gig not found"
-            });
+            return res.status(404).json({ success: false, message: "Gig not found" });
         }
 
-        res.status(200).json({
-            success: true,
-            gig
-        });
+        res.status(200).json({ success: true, gig });
     } catch (error) {
         next(error);
     }
 };
 
-// Create Gig
 export const createGig = (req, res, next) => {
     try {
         const { title, clientName, budget, status } = req.body;
 
         const newGig = Gig.create({
-            title,
-            clientName,
+            title: title.trim(),
+            clientName: clientName.trim(),
             budget: Number(budget),
             status,
             createdBy: req.user.id
@@ -61,19 +47,30 @@ export const createGig = (req, res, next) => {
     }
 };
 
-// Update Gig
 export const updateGig = (req, res, next) => {
     try {
-        const { id } = req.params;
+        const gig = Gig.findById(req.params.id);
 
-        const updatedGig = Gig.update(id, req.body);
+        if (!gig) {
+            return res.status(404).json({ success: false, message: "Gig not found" });
+        }
 
-        if (!updatedGig) {
-            return res.status(404).json({
+        if (!canManageGig(gig, req.user.id)) {
+            return res.status(403).json({
                 success: false,
-                message: "Gig not found"
+                message: "You are not allowed to modify this gig"
             });
         }
+
+        const { title, clientName, budget, status } = req.body;
+        const updatedData = {};
+
+        if (title !== undefined) updatedData.title = title.trim();
+        if (clientName !== undefined) updatedData.clientName = clientName.trim();
+        if (budget !== undefined) updatedData.budget = Number(budget);
+        if (status !== undefined) updatedData.status = status;
+
+        const updatedGig = Gig.update(req.params.id, updatedData);
 
         res.status(200).json({
             success: true,
@@ -85,19 +82,22 @@ export const updateGig = (req, res, next) => {
     }
 };
 
-// Delete Gig
 export const deleteGig = (req, res, next) => {
     try {
-        const { id } = req.params;
+        const gig = Gig.findById(req.params.id);
 
-        const deleted = Gig.delete(id);
+        if (!gig) {
+            return res.status(404).json({ success: false, message: "Gig not found" });
+        }
 
-        if (!deleted) {
-            return res.status(404).json({
+        if (!canManageGig(gig, req.user.id)) {
+            return res.status(403).json({
                 success: false,
-                message: "Gig not found"
+                message: "You are not allowed to delete this gig"
             });
         }
+
+        Gig.delete(req.params.id);
 
         res.status(200).json({
             success: true,
