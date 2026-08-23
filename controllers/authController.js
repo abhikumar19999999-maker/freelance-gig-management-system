@@ -3,7 +3,11 @@ import jwt from "jsonwebtoken";
 import { v4 as uuidv4 } from "uuid";
 import User from "../models/User.js";
 
-const SECRET_KEY = "mySecretKey123";
+const SECRET_KEY = process.env.JWT_SECRET;
+
+if (!SECRET_KEY) {
+    throw new Error("JWT_SECRET environment variable is required");
+}
 
 // Register User
 export const register = async (req, res, next) => {
