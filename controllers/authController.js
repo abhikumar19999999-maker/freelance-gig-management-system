@@ -9,14 +9,12 @@ if (!SECRET_KEY) {
     throw new Error("JWT_SECRET environment variable is required");
 }
 
-// Register User
 export const register = async (req, res, next) => {
     try {
         const { name, email, password } = req.body;
+        const normalizedEmail = email.trim().toLowerCase();
 
-        // Check if user already exists
-        const existingUser = User.findByEmail(email);
-
+        const existingUser = User.findByEmail(normalizedEmail);
         if (existingUser) {
             return res.status(400).json({
                 success: false,
@@ -24,13 +22,11 @@ export const register = async (req, res, next) => {
             });
         }
 
-        // Hash password
         const hashedPassword = await bcrypt.hash(password, 10);
-
         const newUser = {
             id: uuidv4(),
-            name,
-            email,
+            name: name.trim(),
+            email: normalizedEmail,
             password: hashedPassword,
             createdAt: new Date().toISOString()
         };
@@ -46,17 +42,14 @@ export const register = async (req, res, next) => {
                 email: newUser.email
             }
         });
-
     } catch (error) {
         next(error);
     }
 };
 
-// Login User
 export const login = async (req, res, next) => {
     try {
         const { email, password } = req.body;
-
         const user = User.findByEmail(email);
 
         if (!user) {
@@ -66,9 +59,7 @@ export const login = async (req, res, next) => {
             });
         }
 
-        // Compare password
         const isMatch = await bcrypt.compare(password, user.password);
-
         if (!isMatch) {
             return res.status(401).json({
                 success: false,
@@ -76,7 +67,6 @@ export const login = async (req, res, next) => {
             });
         }
 
-        // Generate JWT
         const token = jwt.sign(
             {
                 id: user.id,
@@ -84,9 +74,7 @@ export const login = async (req, res, next) => {
                 name: user.name
             },
             SECRET_KEY,
-            {
-                expiresIn: "1d"
-            }
+            { expiresIn: "1d" }
         );
 
         res.status(200).json({
@@ -99,7 +87,6 @@ export const login = async (req, res, next) => {
                 email: user.email
             }
         });
-
     } catch (error) {
         next(error);
     }
