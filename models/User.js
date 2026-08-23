@@ -4,35 +4,31 @@ import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-
 const usersFile = path.join(__dirname, "../data/users.json");
 
 class User {
-    // Get all users
     static getAllUsers() {
         if (!fs.existsSync(usersFile)) {
-            fs.writeFileSync(usersFile, JSON.stringify([]));
+            fs.writeFileSync(usersFile, JSON.stringify([], null, 2));
         }
 
         const data = fs.readFileSync(usersFile, "utf-8");
         return JSON.parse(data);
     }
 
-    // Save users
     static saveUsers(users) {
         fs.writeFileSync(usersFile, JSON.stringify(users, null, 2));
     }
 
-    // Find user by email
     static findByEmail(email) {
+        const normalizedEmail = email.trim().toLowerCase();
         const users = this.getAllUsers();
-        return users.find(user => user.email === email);
+        return users.find(user => user.email === normalizedEmail);
     }
 
-    // Add new user
     static create(user) {
         const users = this.getAllUsers();
-        users.push(user);
+        users.push({ ...user, email: user.email.trim().toLowerCase() });
         this.saveUsers(users);
         return user;
     }
