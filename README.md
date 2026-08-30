@@ -1,262 +1,74 @@
 # Freelance Gig Management System
 
-A Full Stack Web Development Project built using **HTML, CSS, JavaScript, Node.js, Express.js, JWT Authentication, and JSON File Storage**. This application enables freelancers to securely manage their gigs by creating, viewing, updating, and deleting projects through a modern web interface.
+A full-stack freelance project management application built with HTML, CSS, JavaScript, Node.js, Express.js, JWT authentication, and JSON file storage.
 
----
-
-# Project Description
-
-The **Freelance Gig Management System** is a web application that helps freelancers organize and manage their client projects efficiently. Users can register, log in securely, and perform CRUD (Create, Read, Update, Delete) operations on freelance gigs.
-
-The project follows the **MVC (Model-View-Controller)** architecture and demonstrates concepts such as authentication, middleware, validation, REST APIs, asynchronous JavaScript, and responsive frontend development.
-
----
-
-# Features
-
-## Authentication
-- User Registration
-- User Login
-- JWT Authentication
-- Password Hashing using bcrypt
-- Protected Routes
-
-## Gig Management
-- Create New Gig
-- View All Gigs
-- View Single Gig
-- Update Existing Gig
-- Delete Gig
-- Track Project Status
-
-## Validation
-- User Input Validation
-- Gig Validation
-- Error Messages
-
-## Middleware
-- Logger Middleware
-- Authentication Middleware
-- Global Error Handling Middleware
-
-## Frontend
-- Responsive UI
-- ES6 Modules
-- Fetch API
-- Async/Await
-- Dynamic DOM Manipulation
-
----
-
-# Technology Stack
-
-## Frontend
-
-- HTML5
-- CSS3
-- JavaScript (ES6+)
-
-## Backend
-
-- Node.js
-- Express.js
-
-## Authentication
-
-- JWT (JSON Web Token)
-- bcrypt
-
-## Database
-
-- JSON File Storage
-
-## Development Tools
-
-- VS Code
-- Git
-- GitHub
-- Thunder Client
-- Postman
-
----
-
-# Installation Steps
-
-## 1. Clone the Repository
+## Local setup
 
 ```bash
-git clone https://github.com/your-username/freelance-gig-management-system.git
-```
-
-## 2. Move into the Project Folder
-
-```bash
+git clone https://github.com/abhikumar19999999-maker/freelance-gig-management-system.git
 cd freelance-gig-management-system
-```
-
-## 3. Install Dependencies
-
-```bash
 npm install
 ```
 
-## 4. Start the Server
+Create `.env` from `.env.example` and set a strong `JWT_SECRET`:
+
+```env
+PORT=5000
+JWT_SECRET=replace_with_a_long_random_secret
+```
+
+Run with:
 
 ```bash
 npm start
 ```
 
-or
+Then open `http://localhost:5000`.
 
-```bash
-node server.js
-```
+## Deploy with Render
 
-## 5. Open the Application
+This repository includes `render.yaml` for a Node web service.
 
-```
-http://localhost:5000
-```
+1. Push/merge the deployment changes to `main`.
+2. In Render, choose **New → Blueprint** and connect this repository.
+3. Render will install dependencies with `npm install`, start the app with `npm start`, and use `/api/health` as the health check.
+4. The Blueprint generates `JWT_SECRET` automatically. Never commit a real secret.
+5. The frontend and API are served by the same Express service.
 
----
+The server listens on `0.0.0.0` and uses the platform-provided `PORT`.
 
-# API Endpoints
+## Storage limitation
 
-## Authentication APIs
+Users and gigs are stored in local JSON files. This is acceptable for a simple educational single-instance deployment, but cloud filesystems may be ephemeral. For production use, migrate the models to PostgreSQL, MongoDB, or another persistent database. Avoid serverless deployment when data must survive restarts or deployments.
 
-### Register User
+## Health check
 
-```
-POST /api/auth/register
-```
+`GET /api/health` returns HTTP 200 while the application is running and is used by the Render configuration.
 
-### Login User
+## API
 
-```
-POST /api/auth/login
-```
+| Method | Endpoint | Auth |
+|---|---|---|
+| GET | `/api` | No |
+| GET | `/api/health` | No |
+| POST | `/api/auth/register` | No |
+| POST | `/api/auth/login` | No |
+| GET | `/api/gigs` | No |
+| GET | `/api/gigs/:id` | No |
+| POST | `/api/gigs` | JWT |
+| PUT | `/api/gigs/:id` | JWT + Owner |
+| DELETE | `/api/gigs/:id` | JWT + Owner |
 
----
+Protected requests use `Authorization: Bearer <JWT_TOKEN>`.
 
-## Gig APIs
+## Security
 
-### Get All Gigs
+JWT signing and verification use the `JWT_SECRET` environment variable. The repository ignores `.env` so secrets are not committed.
 
-```
-GET /api/gigs
-```
+## Technology
 
-### Get Single Gig
-
-```
-GET /api/gigs/:id
-```
-
-### Create Gig
-
-```
-POST /api/gigs
-```
-
-### Update Gig
-
-```
-PUT /api/gigs/:id
-```
-
-### Delete Gig
-
-```
-DELETE /api/gigs/:id
-```
-
----
-
-# Folder Structure
-
-```
-freelance-gig-management-system/
-
-├── controllers/
-│   ├── authController.js
-│   └── gigController.js
-│
-├── models/
-│   ├── User.js
-│   └── Gig.js
-│
-├── routes/
-│   ├── authRoutes.js
-│   └── gigRoutes.js
-│
-├── middleware/
-│   ├── authMiddleware.js
-│   ├── loggerMiddleware.js
-│   └── errorMiddleware.js
-│
-├── validators/
-│   ├── authValidator.js
-│   └── gigValidator.js
-│
-├── data/
-│   ├── users.json
-│   └── gigs.json
-│
-├── public/
-│   ├── css/
-│   │   └── style.css
-│   │
-│   ├── js/
-│   │   ├── api.js
-│   │   ├── auth.js
-│   │   ├── gig.js
-│   │   └── main.js
-│   │
-│   ├── index.html
-│   ├── login.html
-│   ├── register.html
-│   └── addGig.html
-│
-├── server.js
-├── package.json
-└── README.md
-```
-
----
-
-# GitHub Repository Link
-
-Replace the following link with your own GitHub repository after uploading the project.
-
-```
-https://github.com/your-username/freelance-gig-management-system
-```
-
----
-
-# Future Enhancements
-
-- Dashboard Analytics
-- Search Gigs
-- Filter by Status
-- Sort by Budget
-- User Profile
-- Dark Mode
-- Email Notifications
-- Responsive Admin Dashboard
-- Charts using Chart.js
-- Pagination
-
----
-
-# Author
-
-**Abhi Kumar**
-
-Full Stack Web Development Project
-
----
-
-# License
-
-This project is developed for educational purposes as part of the **Full Stack Web Development Training Program**.
+- Node.js 20+
+- Express.js
+- JWT + bcrypt
+- HTML/CSS/JavaScript
+- JSON file storage
